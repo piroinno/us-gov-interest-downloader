@@ -23,7 +23,7 @@ on:
 jobs:
     cicd:
         name: ${{ contains(fromJSON('["dev","stg","prd"]'), github.ref_name) && 'CI/CD' || 'CI' }}
-        uses: piroinno/.github/workflows/container-cicd.yaml@init
+        uses: piroinno/cicd/.github/workflows/container-cicd.yaml@init
         with:
             app: us-gov-interest-downloader
             build_context: ./build
