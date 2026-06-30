@@ -1,1 +1,3 @@
-# No third-party Python dependencies are required.
+azure-appconfiguration
+azure-identity
+azure-storage-blob

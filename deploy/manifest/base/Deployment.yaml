@@ -1,3 +1,14 @@
+kind: ServiceAccount
+apiVersion: v1
+metadata:
+  name: us-gov-interest-downloader
+  namespace: us-gov-interest-data
+  labels:
+    app.kubernetes.io/name: us-gov-interest-downloader
+    app.kubernetes.io/part-of: dataapplication
+  annotations:
+    azure.workload.identity/client-id: "xxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -6,9 +17,8 @@ metadata:
   labels:
     app.kubernetes.io/name: us-gov-interest-downloader
     app.kubernetes.io/part-of: dataapplication
-  anotations:
+  annotations:
     opentelemetry.io/otel-instrumentation: "true"
-    azure.workload.identity/use: "true"
 spec:
   replicas: 1
   selector:
@@ -18,6 +28,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: us-gov-interest-downloader
+        azure.workload.identity/use: "true"
     spec:
       serviceAccountName: us-gov-interest-downloader
       restartPolicy: Always
@@ -26,10 +37,10 @@ spec:
           image: xxxxx.azurecr.io/internal/etl/us-gov-interest-downloader
           imagePullPolicy: Always
           env:
-           - name: LOG_LEVEL
-             value: INFO
-           - name: AZ_APP_CONFIG
-             value: xxxxxx.azconfig.io
+            - name: LOG_LEVEL
+              value: INFO
+            - name: AZ_APP_CONFIG
+              value: xxxxxx.azconfig.io
           command: ["python", "-m", "build.app.main"]
           resources:
             requests:
