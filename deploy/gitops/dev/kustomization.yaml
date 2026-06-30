@@ -1,7 +1,10 @@
 kind: Kustomization
 apiVersion: kustomize.config.k8s.io/v1beta1
 metadata:
-  name: us-gov-interest-downloader-stg
+  name: us-gov-interest-downloader-dev
+
+resources:
+  - ../../manifest/base
 
 images:
   - name: xxxxx.azurecr.io/internal/etl/us-gov-interest-downloader
@@ -14,3 +17,7 @@ patches:
       version: v1
       kind: Deployment
     path: deploy-env-overrides.yaml
+  - target:
+      kind: ServiceAccount
+      version: v1
+    path: service-account-overrides.yaml
