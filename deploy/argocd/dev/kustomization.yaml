@@ -4,7 +4,7 @@ metadata:
   name: us-gov-interest-downloader-argocd-application
 
 resources:
-- https://github.com/piroinno/base-ext-argoproj.git/argocd?ref=v3.4.4
+- https://github.com/piroinno/base-external-argoproj.git/argocd?ref=v3.4.4
 
 patches:
 - target:
