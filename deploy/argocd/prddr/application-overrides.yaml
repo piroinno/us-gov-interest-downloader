@@ -1,0 +1,3 @@
+- op: replace
+  ref: /spec/source/targetRevision
+  value: gitops.prddr

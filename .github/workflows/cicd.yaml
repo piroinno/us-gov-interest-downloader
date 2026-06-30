@@ -1,0 +1,34 @@
+name: CI/CD For US Gov Interest Downloader
+
+on:
+    push:
+        paths:
+            - 'deploy/**'
+            - 'build/**'
+            - '.github/workflows/cicd.yaml'
+        branches:
+            - "**"
+    pull_request:
+        paths:
+            - 'deploy/**'
+            - 'build/**'
+            - '.github/workflows/cicd.yaml'
+        branches:
+            - dev
+            - stg
+            - prd
+    workflow_dispatch:
+
+
+jobs:
+    cicd:
+        name: ${{ contains(fromJSON('["dev","stg","prd"]'), github.ref_name) && 'CI/CD' || 'CI' }}
+        uses: piroinno/.github/workflows/container-cicd.yaml@init
+        with:
+            app: us-gov-interest-downloader
+            build_context: ./build
+            dockerfile_path: ./build/Dockerfile
+            gitops_overlay_path: ./deploy/gitopts
+            argocd_overlay_path: ./deploy/argocd
+        secrets: inherit
+    

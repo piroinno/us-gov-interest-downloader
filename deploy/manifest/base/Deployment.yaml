@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: us-gov-interest-downloader
+  namespace: us-gov-interest-data
+  labels:
+    app.kubernetes.io/name: us-gov-interest-downloader
+    app.kubernetes.io/part-of: dataapplication
+  anotations:
+    opentelemetry.io/otel-instrumentation: "true"
+    azure.workload.identity/use: "true"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: us-gov-interest-downloader
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: us-gov-interest-downloader
+    spec:
+      serviceAccountName: us-gov-interest-downloader
+      restartPolicy: Always
+      containers:
+        - name: us-gov-interest-downloader
+          image: xxxxx.azurecr.io/internal/etl/us-gov-interest-downloader
+          imagePullPolicy: Always
+          env:
+           - name: LOG_LEVEL
+             value: INFO
+           - name: AZ_APP_CONFIG
+             value: xxxxxx.azconfig.io
+          command: ["python", "-m", "build.app.main"]
+          resources:
+            requests:
+              memory: "16Gi"
+              cpu: "2"
+            limits:
+              memory: "32Gi"
+              cpu: "4"

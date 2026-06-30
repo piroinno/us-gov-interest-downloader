@@ -1,0 +1,14 @@
+kind: Kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+metadata:
+  name: us-gov-interest-downloader-argocd-application
+
+resources:
+- https://github.com/piroinno/base-ext-argoproj.git/argocd?ref=v3.4.4
+
+patches:
+- target:
+    group: argoproj.io
+    version: v1alpha1
+    kind: Application
+  path: application-overrides.yaml

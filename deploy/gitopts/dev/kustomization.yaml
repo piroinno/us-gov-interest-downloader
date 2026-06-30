@@ -1,0 +1,16 @@
+kind: Kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+metadata:
+  name: us-gov-interest-downloader-dev
+
+images:
+  - name: xxxxx.azurecr.io/internal/etl/us-gov-interest-downloader
+    newName: piroinnoacrdev.azurecr.io/internal/etl/us-gov-interest-downloader
+    newTag: "!{{ BUILD_VERSION }}!"
+    
+patches:
+  - target:
+      group: apps
+      version: v1
+      kind: Deployment
+    path: deploy-env-overrides.yaml

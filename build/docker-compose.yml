@@ -1,0 +1,11 @@
+services:
+  us-gov-interest-downloader:
+    build:
+      context: .
+      dockerfile: build/Dockerfile
+    image: us-gov-interest-downloader:local
+    volumes:
+      - ./data:/app/data
+    command:
+      - --output
+      - data/us_gov_interest_rates.csv

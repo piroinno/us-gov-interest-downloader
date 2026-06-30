@@ -1,0 +1,23 @@
+- op: replace
+  path: /spec/template/spec/containers/0/env/0/value
+  value: "ERROR"
+
+- op: replace
+  path: /spec/template/spec/containers/0/env/1/value
+  value: "piroinno-app-config-dev.azconfig.io"
+
+- op: replace
+  path: /spec/template/spec/containers/0/resources/requests/memory
+  value: "512Mi"
+
+- op: replace
+  path: /spec/template/spec/containers/0/resources/requests/cpu
+  value: "250m"
+
+- op: replace
+  path: /spec/template/spec/containers/0/resources/limits/memory
+  value: "1Gi"
+
+- op: replace
+  path: /spec/template/spec/containers/0/resources/limits/cpu
+  value: "500m"
